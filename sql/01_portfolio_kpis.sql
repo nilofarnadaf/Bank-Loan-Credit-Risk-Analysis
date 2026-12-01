@@ -69,14 +69,6 @@ SELECT mtd_applications,
     round((mtd_received_amount - pmtd_received_amount)*100.0 / NULLIF(pmtd_received_amount,0),2) AS mtd_vs_pmtd_received_pct
 FROM monthly_performance;
 
-select DATE_FORMAT(issue_date, '%Y-%m') AS issue_month,
-    COUNT(id) AS total_loans,
-    SUM(loan_amount) AS funded_amount,
-    SUM(total_payment) AS amount_received
-from bank_loan
-group by DATE_FORMAT(issue_date, '%Y-%m')
-order by issue_month;
-
 -- 7. Month-over-Month Loan Performance Analysis
 with monthly_data as (
     select DATE_FORMAT(issue_date, '%Y-%m') AS issue_month,
