@@ -5,7 +5,9 @@ SELECT count(id) AS total_application,
     sum(loan_amount) as total_funded_amount,
     sum(total_payment) as total_received,
     round(AVG(int_rate)*100,2) as avg_int_rate_pct,
-    round(AVG(dti)*100,2) AS avg_dti_pct
+    round(AVG(dti)*100,2) AS avg_dti_pct,
+    ROUND(SUM(is_default)*100.0/ 
+    nullif(sum(is_completed),0),2) as overall_default_rate_pct
 FROM bank_loan;
 
 -- 2. Good vs Bad Loan Analysis
